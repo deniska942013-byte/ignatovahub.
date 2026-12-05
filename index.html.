@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="ru" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090f">
+<meta name="description" content="Поддержи IgnatovaHub — на поддержку блога и новые проекты.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<title>Поддержать — ignatova.hub</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          display: ['Unbounded', 'sans-serif'],
+        },
+        colors: {
+          cyber: {
+            bg: '#09090f',
+            card: '#121120',
+            purple: '#9333ea',
+            pink: '#d946ef',
+            cyan: '#06b6d4',
+            orange: '#f97316',
+          }
+        },
+        animation: {
+          'pulse-slow': 'pulse 5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          'float': 'float 6s ease-in-out infinite',
+        },
+        keyframes: {
+          float: {
+            '0%, 100%': { transform: 'translateY(0px)' },
+            '50%': { transform: 'translateY(-6px)' },
+          }
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html {
+    scroll-behavior: smooth;
+    background-color: #09090f;
+    color: #f8fafc;
+  }
+  body {
+    margin: 0;
+    background-color: #09090f;
+    overflow-x: hidden;
+  }
+
+  /* Высокая контрастность для всех полей ввода (включая встроенные виджеты PayPal) */
+  input,
+  textarea,
+  select {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border: 1.5px solid #cbd5e1 !important;
+    border-radius: 10px;
+    caret-color: #9333ea;
+    color-scheme: light;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: #64748b !important;
+    opacity: 1 !important;
+  }
+  input:focus,
+  textarea:focus,
+  select:focus {
+    outline: none !important;
+    border-color: #d946ef !important;
+    box-shadow: 0 0 0 3px rgba(217, 70, 239, 0.28) !important;
+  }
+
+  /* Эффект тёмного матового стекла (Glassmorphism) */
+  .glass-panel {
+    background: rgba(18, 17, 32, 0.78);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.8);
+  }
+
+  .glass-panel-hover {
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .glass-panel-hover:hover {
+    transform: translateY(-2px);
+    border-color: rgba(217, 70, 239, 0.45);
+    box-shadow: 0 18px 38px -10px rgba(147, 51, 234, 0.35);
+  }
+
+  /* Неоновое свечение вокруг главного фото и круглой аватарки */
+  .hero-neon-frame {
+    position: relative;
+    box-shadow: 0 0 35px rgba(217, 70, 239, 0.45),
+                0 0 70px rgba(147, 51, 234, 0.3),
+                inset 0 0 25px rgba(217, 70, 239, 0.4);
+  }
+  .hero-neon-ring {
+    box-shadow: 0 0 22px rgba(217, 70, 239, 0.85),
+                inset 0 0 18px rgba(6, 182, 212, 0.65);
+  }
+  .avatar-neon-glow {
+    box-shadow: 0 0 0 3px #09090f,
+                0 0 0 5px rgba(217, 70, 239, 0.95),
+                0 0 32px rgba(217, 70, 239, 0.75),
+                0 0 58px rgba(6, 182, 212, 0.45);
+  }
+
+  /* Градиент заголовка в цветах шапки IgnatovaHub */
+  .hub-gradient-text {
+    background: linear-gradient(95deg, #ffffff 0%, #f0abfc 52%, #f97316 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Неоновая банковская карта MAIB */
+  .cyber-bank-card {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 45%, #4c1d95 85%, #0d9488 100%);
+    border: 1px solid rgba(6, 182, 212, 0.45);
+    box-shadow: 0 16px 35px -8px rgba(147, 51, 234, 0.45),
+                inset 0 1px 1px rgba(255, 255, 255, 0.25);
+  }
+
+  /* Кнопки копирования */
+  .neon-copy-btn {
+    background: linear-gradient(135deg, rgba(147, 51, 234, 0.32), rgba(217, 70, 239, 0.32));
+    border: 1px solid rgba(217, 70, 239, 0.55);
+    color: #fff;
+    transition: all 0.2s ease;
+  }
+  .neon-copy-btn:hover {
+    background: linear-gradient(135deg, #9333ea, #d946ef);
+    border-color: #f0abfc;
+    box-shadow: 0 0 18px rgba(217, 70, 239, 0.55);
+  }
+  .neon-copy-btn:active {
+    transform: scale(0.97);
+  }
+
+  /* Светлая высококонтрастная карточка для виджета PayPal */
+  .paypal-surface {
+    background-color: #f8fafc;
+    color: #0f172a;
+    border: 1.5px solid rgba(56, 189, 248, 0.55);
+    box-shadow: 0 12px 30px -8px rgba(6, 182, 212, 0.28);
+    color-scheme: light;
+  }
+  .paypal-surface label,
+  .paypal-surface span,
+  .paypal-surface p,
+  .paypal-surface div {
+    color: #0f172a;
+  }
+
+  #card, #crypto, #paypal, #russia {
+    scroll-margin-top: 24px;
+  }
+
+  /* Всплывающее уведомление «Скопировано» */
+  .copy-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%) translateY(10px);
+    background: linear-gradient(90deg, #9333ea, #d946ef);
+    color: #fff;
+    padding: 11px 22px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 10px 30px rgba(217, 70, 239, 0.55);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    z-index: 50;
+  }
+  .copy-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Кнопка «Наверх» */
+  .to-top {
+    position: fixed;
+    right: 20px;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    width: 46px;
+    height: 46px;
+    border: 1px solid rgba(6, 182, 212, 0.45);
+    border-radius: 50%;
+    background: rgba(18, 17, 32, 0.88);
+    backdrop-filter: blur(12px);
+    color: #22d3ee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.25);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.25s, transform 0.25s, visibility 0.25s, background 0.2s;
+    z-index: 40;
+  }
+  .to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .to-top:hover {
+    background: #06b6d4;
+    color: #09090f;
+  }
+  .to-top svg {
+    width: 20px;
+    height: 20px;
+  }
+</style>
+<!-- Оригинальный PayPal SDK -->
+<script src="https://www.paypal.com/sdk/js?client-id=BAADOyO9zKHHRmnKco41ydH2cL1HdECl1YxJGu2ks2oFWQWKZ5lfFSfOASs0w19s2Hk7jeGM6zxTmSai1Q&components=hosted-buttons&disable-funding=venmo&currency=USD"></script>
+</head>
+<body class="antialiased selection:bg-fuchsia-500 selection:text-white">
+
+  <!-- Фоновые неоновые подсветки -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute -top-32 -left-24 w-[420px] h-[420px] rounded-full bg-purple-600/20 blur-[130px] animate-pulse-slow"></div>
+    <div class="absolute top-1/4 -right-24 w-[380px] h-[380px] rounded-full bg-fuchsia-500/20 blur-[130px]"></div>
+    <div class="absolute top-2/3 -left-20 w-[360px] h-[360px] rounded-full bg-cyan-500/15 blur-[130px]"></div>
+    <div class="absolute -bottom-24 right-1/4 w-[400px] h-[400px] rounded-full bg-orange-500/15 blur-[140px]"></div>
+  </div>
+
+  <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- =========================================================
+         1. ВЕРХНИЙ БЛОК ПРОФИЛЯ КАНАЛА (BANNER + AVATAR + NAV + LANG)
+         ========================================================= -->
+    <header class="pt-4 sm:pt-6 pb-6 border-b border-white/10">
+      <!-- Широкий неоновый баннер канала -->
+      <div class="relative w-full h-36 sm:h-48 md:h-56 rounded-2xl sm:rounded-3xl overflow-hidden border border-fuchsia-500/40 shadow-[0_14px_45px_-10px_rgba(147,51,234,0.45)] bg-[#0e0a1f]">
+        <!-- Стилизованный авто-неоновый фоллбэк в стиле баннера IgnatovaHub -->
+        <div class="absolute inset-0 bg-gradient-to-r from-[#170f36] via-[#3b1261] to-[#2d1238]">
+          <div class="absolute inset-0 opacity-40" style="background-image: radial-gradient(circle at 50% 50%, rgba(217,70,239,0.75) 0%, transparent 55%), radial-gradient(circle at 15% 75%, rgba(6,182,212,0.5) 0%, transparent 45%), radial-gradient(circle at 85% 65%, rgba(249,115,22,0.55) 0%, transparent 45%);"></div>
+          <!-- Декоративные неоновые спидометр/авто линии SVG -->
+          <svg class="absolute inset-0 w-full h-full opacity-20" viewBox="0 0 800 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path d="M-20 180 Q 200 130 400 175 T 820 155" fill="none" stroke="#06b6d4" stroke-width="2"/>
+            <path d="M-20 195 Q 220 155 420 190 T 820 170" fill="none" stroke="#f97316" stroke-width="1.5"/>
+          </svg>
+          <div class="w-full h-full flex flex-col items-center justify-center px-4 select-none relative">
+            <div class="w-32 h-32 sm:w-44 sm:h-44 rounded-full border-2 border-fuchsia-300/65 bg-gradient-to-tr from-cyan-400/20 via-fuchsia-500/30 to-purple-500/20 shadow-[0_0_45px_rgba(217,70,239,0.75)] flex items-center justify-center">
+              <span class="font-display font-extrabold text-2xl sm:text-4xl md:text-5xl tracking-tight whitespace-nowrap drop-shadow-[0_4px_18px_rgba(0,0,0,0.85)]">
+                <span class="text-slate-950" style="-webkit-text-stroke: 1.5px rgba(255,255,255,0.8);">Ignatova</span><span class="text-orange-500" style="-webkit-text-stroke: 1px rgba(255,237,213,0.9);">Hub</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Реальное изображение баннера banner.jpg -->
+        <img src="banner.jpg" alt="Шапка канала IgnatovaHub"
+             class="relative z-10 w-full h-full object-cover object-center"
+             onerror="this.style.display='none'">
+
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#09090f]/85 to-transparent z-20"></div>
+      </div>
+
+      <!-- Строка профиля: круглая аватарка поверх нижнего края баннера + инфо + навигация -->
+      <div class="px-2 sm:px-6 flex flex-col md:flex-row md:items-end justify-between gap-4 -mt-11 sm:-mt-14 relative z-30">
+        
+        <!-- Аватарка + Никнейм -->
+        <div class="flex flex-col sm:flex-row items-center sm:items-end text-center sm:text-left gap-3.5 sm:gap-5">
+          <div class="relative w-24 h-24 sm:w-32 sm:h-32 rounded-full avatar-neon-glow bg-gradient-to-tr from-cyan-400 via-fuchsia-500 to-purple-600 p-0.5 shrink-0 overflow-hidden">
+            <!-- Стилизованный неоновый SVG-плейсхолдер, если ни avatar.jpg, ни hero-pink.jpg не найдены -->
+            <div class="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-[#1b113a] via-[#4a1575] to-[#0e7490] text-white select-none">
+              <span class="font-display font-extrabold text-2xl sm:text-3xl tracking-tighter bg-gradient-to-r from-white via-fuchsia-200 to-orange-300 bg-clip-text text-transparent">IH</span>
+            </div>
+            <img src="avatar.jpg" alt="Аватарка Ignatovahub"
+                 class="relative z-10 w-full h-full rounded-full object-cover object-center scale-105"
+                 onerror="if(this.src.indexOf('hero-pink.jpg')===-1){this.src='hero-pink.jpg';}else{this.style.display='none';}">
+          </div>
+
+          <div class="pb-1">
+            <a href="#" class="inline-flex items-center gap-2 font-display text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-white hover:opacity-90 transition-opacity">
+              <span>Ignatova<span class="text-orange-400">hub</span></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-fuchsia-500 to-cyan-400 shadow-[0_0_12px_#d946ef]"></span>
+            </a>
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs sm:text-sm text-slate-400 mt-1">
+              <span class="text-fuchsia-300 font-semibold">@ignatovahub</span>
+              <span>•</span>
+              <span data-i18n="profile_bio">АВТО • ЛАЙФСТАЙЛ • ОБЗОРЫ</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Навигация по способам оплаты + Переключатель языка RU / EN -->
+        <div class="flex flex-wrap items-center justify-center md:justify-end gap-2 sm:gap-3 pb-1">
+          <nav class="nav-logos flex flex-wrap items-center justify-center gap-2 sm:gap-2.5" aria-label="Быстрый переход к способам оплаты">
+            <!-- MAIB -->
+            <a href="#card" aria-label="Перевод на карту maib" class="px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-fuchsia-400/50 transition-all inline-flex items-center">
+              <img src="maib-logo.svg" alt="maib" height="24" style="height:24px;width:auto;max-width:120px;object-fit:contain;display:block" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+              <svg style="display:none" viewBox="0 0 74 28" height="22" role="img" aria-label="maib">
+                <g transform="scale(.875)"><circle cx="16" cy="16" r="16" fill="#00a651"/><path d="M11 7.5 25.5 16 11 24.5z" fill="#fff"/></g>
+                <text x="33" y="20" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="800" fill="#00a651" letter-spacing="-.5">maib</text>
+              </svg>
+            </a>
+
+            <!-- Криптовалюта -->
+            <a href="#crypto" aria-label="Криптовалюта" class="p-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-orange-400/50 transition-all inline-flex items-center" title="Crypto">
+              <svg viewBox="0 0 32 32" height="24" width="24" role="img" aria-label="Bitcoin">
+                <circle cx="16" cy="16" r="16" fill="#f7931a"/>
+                <path fill="#fff" d="M22.5 14c.3-2.1-1.3-3.2-3.5-4l.7-2.8-1.7-.4-.7 2.7-1.4-.3.7-2.7-1.7-.4-.7 2.8-1.1-.3-2.3-.6-.5 1.8s1.3.3 1.2.3c.7.2.8.6.8 1l-.8 3.3.2.1-.2 0-1.2 4.6c-.1.2-.3.6-.8.4 0 0-1.2-.3-1.2-.3l-.8 1.9 2.2.6 1.2.3-.7 2.8 1.7.4.7-2.8 1.4.4-.7 2.8 1.7.4.7-2.8c2.9.5 5.1.3 6-2.3.7-2.1 0-3.3-1.5-4.1 1.1-.3 1.9-1 2.1-2.5zm-3.9 5.4c-.5 2.1-4.1 1-5.2.7l.9-3.7c1.2.3 4.8.9 4.3 3zm.5-5.4c-.5 1.9-3.4.9-4.4.7l.8-3.4c1 .2 4 .7 3.6 2.7z"/>
+              </svg>
+            </a>
+
+            <!-- PayPal -->
+            <a href="#paypal" aria-label="PayPal" class="px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-sky-400/50 transition-all inline-flex items-center">
+              <svg viewBox="0 0 70 24" height="20" role="img" aria-label="PayPal">
+                <text x="0" y="19" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" font-style="italic" letter-spacing="-1.4">
+                  <tspan fill="#60a5fa">Pay</tspan><tspan fill="#38bdf8">Pal</tspan>
+                </text>
+              </svg>
+            </a>
+
+            <!-- Сбербанк -->
+            <a href="#russia" aria-label="Переводы из России — Сбербанк" class="p-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-emerald-400/50 transition-all inline-flex items-center" title="Sberbank">
+              <img src="sber-logo.svg" alt="Сбербанк" width="24" height="24" style="height:24px;width:auto;max-width:60px;object-fit:contain;display:block" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+              <svg style="display:none" viewBox="0 0 32 32" height="24" width="24" role="img" aria-label="Сбербанк">
+                <circle cx="16" cy="16" r="16" fill="#21a038"/>
+                <path d="M8.5 16.5l5 5 10-11" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </nav>
+
+          <!-- Неоновый переключатель языков RU / EN -->
+          <div class="inline-flex items-center p-1 rounded-full bg-black/60 border border-fuchsia-500/45 shadow-[0_0_20px_rgba(217,70,239,0.25)]" role="group" aria-label="Выбор языка / Language switch">
+            <button type="button" id="lang-ru" data-set-lang="ru"
+                    class="px-3.5 py-1.5 rounded-full text-xs font-extrabold tracking-wider transition-all cursor-pointer bg-gradient-to-r from-purple-600 to-fuchsia-500 text-white shadow-[0_0_14px_rgba(217,70,239,0.65)]">
+              RU
+            </button>
+            <button type="button" id="lang-en" data-set-lang="en"
+                    class="px-3.5 py-1.5 rounded-full text-xs font-extrabold tracking-wider transition-all cursor-pointer text-slate-400 hover:text-white">
+              EN
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- =========================================================
+           2. HERO-СЕКЦИЯ (#about)
+           ========================================================= -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center py-8 sm:py-14" id="about">
+        
+        <!-- Левая колонка: Заголовок, вступление и блок заказа -->
+        <div class="lg:col-span-7 order-2 lg:order-1">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-fuchsia-500/10 border border-fuchsia-500/30 text-xs font-semibold text-fuchsia-300 mb-5">
+            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+            <span data-i18n="hero_badge">@ignatovahub • Официальная страница поддержки</span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.06] tracking-tight hub-gradient-text mb-5" data-i18n-html="hero_title">
+            Поддержи<br>мой блог.
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl mb-7" data-i18n="hero_intro">
+            Твой донат помогает снимать больше крутого контента, развивать канал и делать ещё больше интересных проектов. Спасибо ♡
+          </p>
+
+          <!-- Блок индивидуальных заказов (@ignatova_manager) -->
+          <div class="glass-panel rounded-2xl p-5 sm:p-6 border-l-4 border-l-cyan-400 max-w-xl relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 w-32 h-32 bg-cyan-400/10 rounded-full blur-2xl pointer-events-none"></div>
+            <p class="text-sm sm:text-base text-slate-200 leading-relaxed mb-4" data-i18n-html="order_text">
+              Ищете что-то особенное? Вы можете заказать видео по личному сценарию или приобрести эксклюзивный осязаемый контент. Ваши идеи — моё исполнение. Пишите, всё обсуждаемо. <span class="text-cyan-300 font-medium">(Не 18+)</span>
+            </p>
+            <a class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-cyan-500/15 hover:bg-cyan-400 text-cyan-300 hover:text-slate-950 border border-cyan-400/50 font-bold text-sm transition-all shadow-[0_0_20px_rgba(6,182,212,0.2)]"
+               href="https://t.me/ignatova_manager" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M21.7 3.4 18.5 20c-.2 1.2-.9 1.5-1.9.9l-5.3-3.9-2.6 2.5c-.3.3-.6.6-1.2.6l.4-5.4 9.8-8.9c.4-.4-.1-.6-.6-.2L5 13.2.1 11.7c-1.1-.4-1.1-1.1.2-1.6L19.5 2.7c.9-.3 1.8.2 2.2.7z"/>
+              </svg>
+              <span>@ignatova_manager</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Главное фото hero-pink.jpg с неоновым кольцом -->
+        <div class="lg:col-span-5 order-1 lg:order-2 flex justify-center">
+          <div class="hero-photo hero-neon-frame w-full max-w-[380px] sm:max-w-[420px] h-[340px] sm:h-[440px] rounded-3xl overflow-hidden bg-gradient-to-br from-indigo-950 via-purple-900 to-fuchsia-800 p-1.5 animate-float">
+            <div class="relative w-full h-full rounded-[20px] overflow-hidden bg-cyber-card flex items-center justify-center">
+              <div class="hero-neon-ring pointer-events-none absolute inset-4 rounded-full border-2 border-fuchsia-300/75 z-10 opacity-80"></div>
+              
+              <!-- Фоллбэк карточка, если hero-pink.jpg недоступен -->
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-gradient-to-br from-[#191038] via-[#42136b] to-[#701a75] select-none">
+                <div class="w-24 h-24 rounded-full border-2 border-cyan-300/60 flex items-center justify-center mb-4 shadow-[0_0_30px_rgba(217,70,239,0.6)]">
+                  <span class="font-display font-extrabold text-3xl text-white">IH</span>
+                </div>
+                <span class="font-display font-bold text-lg text-white">Ignatova<span class="text-orange-400">hub</span></span>
+                <span class="text-xs text-fuchsia-200/80 mt-1">@ignatovahub</span>
+              </div>
+
+              <img src="hero-pink.jpg" alt="Главное фото IgnatovaHub — девушка на розовом фоне"
+                   class="w-full h-full object-cover relative z-10"
+                   onerror="this.style.display='none';document.getElementById('photo-note').style.display='block'">
+              
+              <div class="photo-note hidden absolute inset-x-3 bottom-3 z-20 rounded-xl bg-black/75 backdrop-blur-md border border-white/15 px-3 py-2 text-xs text-slate-300 text-center" id="photo-note">
+                <b>hero-pink.jpg</b>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           3. СЕКЦИЯ ДОНАТОВ И РЕКВИЗИТОВ (#support)
+           ========================================================= -->
+      <section class="py-10 sm:py-14 border-t border-white/10" id="support">
+        <div class="mb-8">
+          <h2 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-white mb-2" data-i18n="support_title">
+            Как поддержать?
+          </h2>
+          <p class="text-sm sm:text-base text-slate-400" data-i18n="support_sub">
+            На поддержку блога и новые проекты. Спасибо за твою поддержку!
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- =====================================================
+               ПАНЕЛЬ 1: MAIB + МЕЖДУНАРОДНЫЕ ПЕРЕВОДЫ + КРИПТОВАЛЮТА
+               ===================================================== -->
+          <div class="lg:col-span-7 glass-panel rounded-3xl p-5 sm:p-8">
+            
+            <!-- Логотип MAIB -->
+            <div class="flex items-center gap-3 font-extrabold text-lg text-white mb-6">
+              <img src="maib-logo.svg" alt="maib" height="36" style="height:36px;width:auto;max-width:150px;object-fit:contain;display:block" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+              <svg style="display:none" class="w-8 h-8 shrink-0" viewBox="0 0 32 32" aria-hidden="true">
+                <circle cx="16" cy="16" r="16" fill="#00a651"/>
+                <path d="M11 7.5 25.5 16 11 24.5z" fill="#fff"/>
+              </svg>
+              <span class="tracking-wide">MAIB</span>
+            </div>
+
+            <!-- Блок #card -->
+            <div id="card">
+              <h3 class="text-xl font-bold text-white mb-1" data-i18n="card_title">Перевод на карту</h3>
+              <p class="text-sm text-slate-400" data-i18n="card_sub">Международная карта Mastercard</p>
+
+              <!-- Визуальная неоновая карта -->
+              <div class="cyber-bank-card my-5 max-w-[390px] min-h-[195px] rounded-2xl p-5 sm:p-6 text-white flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-cyan-400/20 blur-2xl pointer-events-none"></div>
+                <div class="flex justify-between items-center text-xs font-semibold tracking-widest text-cyan-200">
+                  <span>MASTERCARD</span>
+                  <span class="w-9 h-6 rounded-md bg-gradient-to-br from-amber-200 to-amber-500/80 border border-white/40 inline-block"></span>
+                </div>
+
+                <div class="font-mono text-lg sm:text-xl font-bold tracking-[0.14em] text-white drop-shadow my-4 whitespace-nowrap">
+                  5397 0200 1787 8156
+                </div>
+
+                <div class="flex justify-between items-end gap-3 text-[11px] uppercase text-slate-300">
+                  <div>
+                    <span class="block text-[9px] text-slate-400">Cardholder</span>
+                    <strong class="text-xs sm:text-sm text-white tracking-wider">IU. ES</strong>
+                  </div>
+                  <div>
+                    <span class="block text-[9px] text-slate-400">Valid thru</span>
+                    <strong class="text-xs sm:text-sm text-white tracking-wider">10/29</strong>
+                  </div>
+                  <div class="font-extrabold text-sm tracking-tight lowercase text-orange-300">
+                    mastercard
+                  </div>
+                </div>
+              </div>
+
+              <!-- Копирование номера карты -->
+              <div class="flex flex-wrap items-center gap-2.5 bg-black/40 border border-white/10 rounded-2xl p-3 max-w-[440px]">
+                <span class="text-xs sm:text-sm text-slate-400" data-i18n="card_number_label">Номер карты:</span>
+                <code id="cardnumber" class="font-mono text-sm font-bold text-cyan-300 tracking-wide">5397020017878156</code>
+                <button id="card-copy-btn" class="neon-copy-btn ml-auto px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer" type="button" data-copy="5397020017878156" data-i18n="btn_copy">
+                  Копировать
+                </button>
+              </div>
+            </div>
+
+            <!-- Международные переводы (SWIFT / IBAN) -->
+            <div class="mt-7 pt-6 border-t border-white/10">
+              <h3 class="text-lg font-bold text-white mb-3" data-i18n="intl_title">Для международных переводов</h3>
+              
+              <div class="divide-y divide-white/10 bg-black/30 border border-white/10 rounded-2xl px-4">
+                <div class="flex items-center justify-between gap-3 py-3">
+                  <div class="min-w-0">
+                    <strong class="block text-xs uppercase tracking-wider text-slate-400">SWIFT</strong>
+                    <code class="font-mono text-sm font-semibold text-white break-all">AGRNMD2X</code>
+                  </div>
+                  <button class="neon-copy-btn px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 cursor-pointer" type="button" data-copy="AGRNMD2X" data-i18n="btn_copy">Копировать</button>
+                </div>
+
+                <div class="flex items-center justify-between gap-3 py-3">
+                  <div class="min-w-0">
+                    <strong class="block text-xs uppercase tracking-wider text-slate-400">IBAN</strong>
+                    <code class="font-mono text-xs sm:text-sm font-semibold text-white break-all">MD73AG000000022597956766</code>
+                  </div>
+                  <button class="neon-copy-btn px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 cursor-pointer" type="button" data-copy="MD73AG000000022597956766" data-i18n="btn_copy">Копировать</button>
+                </div>
+
+                <div class="flex items-center justify-between gap-3 py-3">
+                  <div class="min-w-0">
+                    <strong class="block text-xs uppercase tracking-wider text-slate-400" data-i18n="bank_beneficiary">Банк получателя</strong>
+                    <code class="font-mono text-sm font-semibold text-white break-all">BC MAIB SA</code>
+                  </div>
+                  <button class="neon-copy-btn px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 cursor-pointer" type="button" data-copy="BC MAIB SA" data-i18n="btn_copy">Копировать</button>
+                </div>
+              </div>
+
+              <button id="copy-all-intl-btn" class="neon-copy-btn mt-3.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer inline-flex items-center gap-2" type="button"
+                      data-copy="SWIFT: AGRNMD2X&#10;IBAN: MD73AG000000022597956766&#10;Банк получателя: BC MAIB SA"
+                      data-i18n="btn_copy_all">
+                Копировать все реквизиты
+              </button>
+              <p class="text-xs text-slate-500 mt-2.5" data-i18n="bank_fee_note">При переводе возможны комиссии и конвертация со стороны банков.</p>
+            </div>
+
+            <!-- Блок #crypto: Криптовалюта -->
+            <div class="mt-7 pt-6 border-t border-white/10" id="crypto">
+              <h3 class="text-lg sm:text-xl font-bold text-white mb-4 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-orange-400"></span>
+                <span data-i18n="crypto_title">Разовый донат в криптовалюте</span>
+              </h3>
+
+              <div class="space-y-2.5">
+                <!-- USDT (BEP20) -->
+                <div class="flex items-center gap-3 p-3 rounded-2xl bg-black/35 border border-white/10 hover:border-emerald-500/40 transition-colors">
+                  <span class="w-9 h-9 rounded-full bg-[#26a17b] text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-lg shadow-emerald-500/20">₮</span>
+                  <div class="flex-1 min-w-0">
+                    <strong class="block text-sm text-white">USDT <small class="text-xs font-semibold text-emerald-400">(BEP20)</small></strong>
+                    <code class="block font-mono text-xs text-slate-400 break-all mt-0.5">0x88c65209133b97da76c233a8e5861f5251e6638e</code>
+                  </div>
+                  <button class="neon-copy-btn px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 cursor-pointer" type="button" data-copy="0x88c65209133b97da76c233a8e5861f5251e6638e" data-i18n="btn_copy">Копировать</button>
+                </div>
+
+                <!-- USDT (TRC20) -->
+                <div class="flex items-center gap-3 p-3 rounded-2xl bg-black/35 border border-white/10 hover:border-emerald-500/40 transition-colors">
+                  <span class="w-9 h-9 rounded-full bg-[#26a17b] text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-lg shadow-emerald-500/20">₮</span>
+                  <div class="flex-1 min-w-0">
+                    <strong class="block text-sm text-white">USDT <small class="text-xs font-semibold text-emerald-400">(TRC20)</small></strong>
+                    <code class="block font-mono text-xs text-slate-400 break-all mt-0.5">TVRg8i8L7cJQs86XrVxciucep5dhnAZbBT</code>
+                  </div>
+                  <button class="neon-copy-btn px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 cursor-pointer" type="button" data-copy="TVRg8i8L7cJQs86XrVxciucep5dhnAZbBT" data-i18n="btn_copy">Копировать</button>
+                </div>
+
+                <!-- Bitcoin (BTC) -->
+                <div class="flex items-center gap-3 p-3 rounded-2xl bg-black/35 border border-white/10 hover:border-amber-500/40 transition-colors">
+                  <span class="w-9 h-9 rounded-full bg-[#f7931a] text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-lg shadow-amber-500/20">₿</span>
+                  <div class="flex-1 min-w-0">
+                    <strong class="block text-sm text-white">Bitcoin <small class="text-xs font-semibold text-amber-400">(BTC)</small></strong>
+                    <code class="block font-mono text-xs text-slate-400 break-all mt-0.5">1CSR6xoJ8tav48U9eVR4kg7EEgLnk12rXd</code>
+                  </div>
+                  <button class="neon-copy-btn px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 cursor-pointer" type="button" data-copy="1CSR6xoJ8tav48U9eVR4kg7EEgLnk12rXd" data-i18n="btn_copy">Копировать</button>
+                </div>
+
+                <!-- Toncoin (TON) -->
+                <div class="flex items-center gap-3 p-3 rounded-2xl bg-black/35 border border-white/10 hover:border-sky-500/40 transition-colors">
+                  <span class="w-9 h-9 rounded-full bg-[#0098ea] text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-lg shadow-sky-500/20">◆</span>
+                  <div class="flex-1 min-w-0">
+                    <strong class="block text-sm text-white">Toncoin <small class="text-xs font-semibold text-sky-400">(TON)</small></strong>
+                    <code class="block font-mono text-xs text-slate-400 break-all mt-0.5">UQCWxER_Sxa6Mmv8p9K1PTzQsHOx5oqIHKJAA58PubpuwG2l</code>
+                  </div>
+                  <button class="neon-copy-btn px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 cursor-pointer" type="button" data-copy="UQCWxER_Sxa6Mmv8p9K1PTzQsHOx5oqIHKJAA58PubpuwG2l" data-i18n="btn_copy">Копировать</button>
+                </div>
+
+                <!-- TRX TRON (TRC20) -->
+                <div class="flex items-center gap-3 p-3 rounded-2xl bg-black/35 border border-white/10 hover:border-rose-500/40 transition-colors">
+                  <span class="w-9 h-9 rounded-full bg-[#eb0029] text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-lg shadow-rose-500/20">T</span>
+                  <div class="flex-1 min-w-0">
+                    <strong class="block text-sm text-white">TRX TRON <small class="text-xs font-semibold text-rose-400">(TRC20)</small></strong>
+                    <code class="block font-mono text-xs text-slate-400 break-all mt-0.5">TVRg8i8L7cJQs86XrVxciucep5dhnAZbBT</code>
+                  </div>
+                  <button class="neon-copy-btn px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 cursor-pointer" type="button" data-copy="TVRg8i8L7cJQs86XrVxciucep5dhnAZbBT" data-i18n="btn_copy">Копировать</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- =====================================================
+               ПРАВАЯ КОЛОНКА: ПАНЕЛЬ 2 (PAYPAL) И ПАНЕЛЬ 3 (СБЕРБАНК)
+               ===================================================== -->
+          <div class="lg:col-span-5 space-y-6">
+            
+            <!-- ПАНЕЛЬ 2: PayPal (#paypal) -->
+            <div class="glass-panel rounded-3xl p-5 sm:p-8" id="paypal">
+              <div class="text-3xl font-extrabold italic tracking-tighter text-blue-400 mb-3">
+                Pay<span class="text-sky-300">Pal</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2" data-i18n="paypal_title">Поддержать через PayPal</h3>
+              <p class="text-sm text-slate-400 mb-4" data-i18n="paypal_sub">
+                Если тебе удобнее отправить поддержку через PayPal, воспользуйся кнопкой ниже.
+              </p>
+
+              <!-- Строка e-mail с кнопкой быстрого копирования -->
+              <div class="flex flex-wrap items-center gap-2 bg-black/40 border border-white/10 rounded-2xl p-3 mb-5">
+                <span class="text-xs text-slate-400" data-i18n="paypal_email_label">Реквизиты PayPal:</span>
+                <a href="mailto:ignatovahub@gmail.com" class="text-xs sm:text-sm text-cyan-400 hover:underline font-semibold break-all">ignatovahub@gmail.com</a>
+                <button class="neon-copy-btn ml-auto px-3 py-1 rounded-xl text-xs font-bold cursor-pointer" type="button" data-copy="ignatovahub@gmail.com" data-i18n="btn_copy">
+                  Копировать
+                </button>
+              </div>
+
+              <!-- Светлая высококонтрастная подложка для официальной кнопки PayPal Hosted Buttons и полей ввода -->
+              <div class="paypal-surface rounded-2xl p-4 sm:p-5">
+                <div id="paypal-container-5MY33NP46X57Y" class="max-w-[340px] mx-auto min-h-[12px]"></div>
+
+                <!-- Резервная кнопка перехода в PayPal, если SDK не отрисовал виджет в песочнице/локально -->
+                <div id="paypal-fallback-box" class="text-center">
+                  <a href="https://www.paypal.com/ncp/payment/5MY33NP46X57Y"
+                     target="_blank"
+                     rel="noopener noreferrer"
+                     class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#0070ba] hover:bg-[#003087] text-white font-extrabold text-sm sm:text-base shadow-md transition-colors">
+                    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.013.076-.026.175-.041.254-.93 4.778-4.005 7.201-9.138 7.201h-2.19a.563.563 0 0 0-.556.479l-1.187 7.527h-.506l-.24 1.516a.56.56 0 0 0 .554.647h3.882c.46 0 .85-.334.922-.788.06-.26.76-4.852.816-5.09a.932.932 0 0 1 .923-.788h.58c3.76 0 6.705-1.528 7.565-5.946.36-1.847.174-3.388-.777-4.471z"/>
+                    </svg>
+                    <span data-i18n="paypal_direct_btn">Отправить донат через PayPal</span>
+                  </a>
+                </div>
+              </div>
+
+              <p class="text-xs text-slate-500 mt-3" data-i18n="paypal_note">
+                Если встроенная форма не загрузилась в вашем браузере, используйте синюю кнопку PayPal выше.
+              </p>
+            </div>
+
+            <!-- ПАНЕЛЬ 3: Сбербанк (#russia) -->
+            <div class="glass-panel rounded-3xl p-5 sm:p-8 border-t-2 border-t-emerald-500/50" id="russia">
+              <div class="flex items-center gap-3 font-extrabold text-lg text-white mb-4">
+                <img src="sber-logo.svg" alt="Сбербанк" width="32" height="32" style="height:32px;width:auto;max-width:60px;object-fit:contain;display:block" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                <svg style="display:none" viewBox="0 0 32 32" height="32" width="32" role="img" aria-label="Сбербанк">
+                  <circle cx="16" cy="16" r="16" fill="#21a038"/>
+                  <path d="M8.5 16.5l5 5 10-11" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span data-i18n="sber_name">Сбербанк</span>
+              </div>
+
+              <h3 class="text-xl font-bold text-white mb-1" data-i18n="russia_title">Для переводов из России</h3>
+              <p class="text-sm text-slate-400 mb-4" data-i18n="russia_sub">Мир, Сберкарта моментальная</p>
+
+              <div class="flex flex-wrap items-center gap-2.5 bg-black/40 border border-white/10 rounded-2xl p-3.5">
+                <span class="text-xs sm:text-sm text-slate-400" data-i18n="card_number_label">Номер карты:</span>
+                <code class="font-mono text-sm sm:text-base font-bold text-emerald-400 tracking-wide">2202 2083 6477 4365</code>
+                <button class="neon-copy-btn ml-auto px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer" type="button" data-copy="2202208364774365" data-i18n="btn_copy">
+                  Копировать
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           4. МОИ СОЦСЕТИ (#socials)
+           ========================================================= -->
+      <section class="py-10 sm:py-12 border-t border-white/10" id="socials">
+        <div class="mb-6">
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-1.5" data-i18n="socials_title">
+            Мои соцсети
+          </h2>
+          <p class="text-sm sm:text-base text-slate-400" data-i18n="socials_sub">
+            Подписывайся, чтобы не пропустить новые видео и истории.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <!-- TikTok -->
+          <a class="glass-panel glass-panel-hover flex items-center gap-3.5 p-4 rounded-2xl border-l-4 border-l-cyan-400 group"
+             href="https://www.tiktok.com/@ignatova.hub" target="_blank" rel="noopener noreferrer">
+            <div class="w-11 h-11 rounded-xl bg-cyan-400/15 text-cyan-300 flex items-center justify-center shrink-0 group-hover:bg-cyan-400 group-hover:text-slate-950 transition-colors">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19.6 7.1a6.8 6.8 0 0 1-4.1-1.4v8.1a6.2 6.2 0 1 1-5.4-6.1v3.3a2.9 2.9 0 1 0 2.1 2.8V2.5h3.3a6.6 6.6 0 0 0 4.1 4.1z"/>
+              </svg>
+            </div>
+            <span class="min-w-0">
+              <strong class="block text-sm sm:text-base font-bold text-white">TikTok</strong>
+              <small class="block text-xs text-slate-400 truncate">@ignatova.hub</small>
+            </span>
+          </a>
+
+          <!-- Instagram -->
+          <a class="glass-panel glass-panel-hover flex items-center gap-3.5 p-4 rounded-2xl border-l-4 border-l-fuchsia-500 group"
+             href="https://www.instagram.com/ignatova.hub/" target="_blank" rel="noopener noreferrer">
+            <div class="w-11 h-11 rounded-xl bg-fuchsia-500/15 text-fuchsia-400 flex items-center justify-center shrink-0 group-hover:bg-gradient-to-tr group-hover:from-amber-500 group-hover:via-pink-500 group-hover:to-purple-600 group-hover:text-white transition-colors">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+              </svg>
+            </div>
+            <span class="min-w-0">
+              <strong class="block text-sm sm:text-base font-bold text-white">Instagram</strong>
+              <small class="block text-xs text-slate-400 truncate">@ignatova.hub</small>
+            </span>
+          </a>
+
+          <!-- Telegram -->
+          <a class="glass-panel glass-panel-hover flex items-center gap-3.5 p-4 rounded-2xl border-l-4 border-l-sky-400 group"
+             href="https://t.me/ignatova_hub" target="_blank" rel="noopener noreferrer">
+            <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0 group-hover:bg-sky-500 group-hover:text-white transition-colors">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M21.7 3.4 18.5 20c-.2 1.2-.9 1.5-1.9.9l-5.3-3.9-2.6 2.5c-.3.3-.6.6-1.2.6l.4-5.4 9.8-8.9c.4-.4-.1-.6-.6-.2L5 13.2.1 11.7c-1.1-.4-1.1-1.1.2-1.6L19.5 2.7c.9-.3 1.8.2 2.2.7z"/>
+              </svg>
+            </div>
+            <span class="min-w-0">
+              <strong class="block text-sm sm:text-base font-bold text-white">Telegram</strong>
+              <small class="block text-xs text-slate-400 truncate">@ignatova_hub</small>
+            </span>
+          </a>
+
+          <!-- YouTube -->
+          <a class="glass-panel glass-panel-hover flex items-center gap-3.5 p-4 rounded-2xl border-l-4 border-l-red-500 group"
+             href="https://www.youtube.com/@ignatovahub" target="_blank" rel="noopener noreferrer">
+            <div class="w-11 h-11 rounded-xl bg-red-500/15 text-red-400 flex items-center justify-center shrink-0 group-hover:bg-red-600 group-hover:text-white transition-colors">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.6 3.6 12 3.6 12 3.6s-7.6 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.8.5 9.4.5 9.4.5s7.6 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6z"/>
+              </svg>
+            </div>
+            <span class="min-w-0">
+              <strong class="block text-sm sm:text-base font-bold text-white">YouTube</strong>
+              <small class="block text-xs text-slate-400 truncate">@ignatovahub</small>
+            </span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         5. ФУТЕР
+         ========================================================= -->
+    <footer class="py-8 text-center text-xs sm:text-sm text-slate-400 border-t border-white/10" data-i18n-html="footer_text">
+      Спасибо, что поддерживаешь <span class="text-fuchsia-400 font-semibold">ignatova.hub</span> ♡
+    </footer>
+  </div>
+
+  <!-- Инициализация PayPal Hosted Button + автоматическое скрытие резервной кнопки при успешном рендере SDK -->
+  <script>
+    (function() {
+      var container = document.getElementById("paypal-container-5MY33NP46X57Y");
+      var fallback = document.getElementById("paypal-fallback-box");
+
+      if (window.paypal && paypal.HostedButtons) {
+        try {
+          paypal.HostedButtons({ hostedButtonId: "5MY33NP46X57Y" })
+            .render("#paypal-container-5MY33NP46X57Y")
+            .then(function() {
+              if (container && container.children.length > 0 && fallback) {
+                fallback.style.display = "none";
+              }
+            })
+            .catch(function() {
+              if (fallback) fallback.style.display = "block";
+            });
+        } catch (e) {
+          if (fallback) fallback.style.display = "block";
+        }
+      }
+    })();
+  </script>
+
+  <!-- Мультиязычность (RU / EN) и логика копирования реквизитов -->
+  <script>
+    (function() {
+      var translations = {
+        ru: {
+          page_title: "Поддержать — ignatova.hub",
+          profile_bio: "АВТО • ЛАЙФСТАЙЛ • ОБЗОРЫ",
+          hero_badge: "@ignatovahub • Официальная страница поддержки",
+          hero_title: "Поддержи<br>мой блог.",
+          hero_intro: "Твой донат помогает снимать больше крутого контента, развивать канал и делать ещё больше интересных проектов. Спасибо ♡",
+          order_text: "Ищете что-то особенное? Вы можете заказать видео по личному сценарию или приобрести эксклюзивный осязаемый контент. Ваши идеи — моё исполнение. Пишите, всё обсуждаемо. <span class=\"text-cyan-300 font-medium\">(Не 18+)</span>",
+          support_title: "Как поддержать?",
+          support_sub: "На поддержку блога и новые проекты. Спасибо за твою поддержку!",
+          card_title: "Перевод на карту",
+          card_sub: "Международная карта Mastercard",
+          card_number_label: "Номер карты:",
+          btn_copy: "Копировать",
+          btn_copied: "Скопировано",
+          intl_title: "Для международных переводов",
+          bank_beneficiary: "Банк получателя",
+          btn_copy_all: "Копировать все реквизиты",
+          intl_copy_all_payload: "SWIFT: AGRNMD2X\nIBAN: MD73AG000000022597956766\nБанк получателя: BC MAIB SA",
+          bank_fee_note: "При переводе возможны комиссии и конвертация со стороны банков.",
+          crypto_title: "Разовый донат в криптовалюте",
+          paypal_title: "Поддержать через PayPal",
+          paypal_sub: "Если тебе удобнее отправить поддержку через PayPal, воспользуйся кнопкой ниже.",
+          paypal_email_label: "Реквизиты PayPal:",
+          paypal_direct_btn: "Отправить донат через PayPal",
+          paypal_note: "Если встроенная форма не загрузилась в вашем браузере, используйте синюю кнопку PayPal выше.",
+          sber_name: "Сбербанк",
+          russia_title: "Для переводов из России",
+          russia_sub: "Мир, Сберкарта моментальная",
+          socials_title: "Мои соцсети",
+          socials_sub: "Подписывайся, чтобы не пропустить новые видео и истории.",
+          footer_text: "Спасибо, что поддерживаешь <span class=\"text-fuchsia-400 font-semibold\">ignatova.hub</span> ♡",
+          aria_to_top: "Наверх"
+        },
+        en: {
+          page_title: "Support — ignatova.hub",
+          profile_bio: "CARS • LIFESTYLE • REVIEWS",
+          hero_badge: "@ignatovahub • Official Support Page",
+          hero_title: "Support<br>my blog.",
+          hero_intro: "Your donation helps me film more awesome content, grow the channel, and create even more exciting projects. Thank you ♡",
+          order_text: "Looking for something special? You can order a custom video based on your personal script or purchase exclusive tangible content. Your ideas — my execution. Message me, everything is negotiable. <span class=\"text-cyan-300 font-medium\">(No 18+)</span>",
+          support_title: "How to support?",
+          support_sub: "To support the blog and new projects. Thank you for your support!",
+          card_title: "Card Transfer",
+          card_sub: "International Mastercard",
+          card_number_label: "Card number:",
+          btn_copy: "Copy",
+          btn_copied: "Copied",
+          intl_title: "For International Wire Transfers",
+          bank_beneficiary: "Beneficiary Bank",
+          btn_copy_all: "Copy all details",
+          intl_copy_all_payload: "SWIFT: AGRNMD2X\nIBAN: MD73AG000000022597956766\nBeneficiary Bank: BC MAIB SA",
+          bank_fee_note: "Bank fees and currency conversion may apply during transfer.",
+          crypto_title: "One-time Crypto Donation",
+          paypal_title: "Support via PayPal",
+          paypal_sub: "If you prefer sending support via PayPal, use the button below.",
+          paypal_email_label: "PayPal email:",
+          paypal_direct_btn: "Donate via PayPal",
+          paypal_note: "If the embedded form didn't load in your browser, use the blue PayPal button above.",
+          sber_name: "Sberbank",
+          russia_title: "For Transfers from Russia",
+          russia_sub: "Mir, SberCard Instant",
+          socials_title: "My Socials",
+          socials_sub: "Follow so you don't miss new videos and stories.",
+          footer_text: "Thank you for supporting <span class=\"text-fuchsia-400 font-semibold\">ignatova.hub</span> ♡",
+          aria_to_top: "Back to top"
+        }
+      };
+
+      var currentLang = 'ru';
+
+      function setLanguage(lang) {
+        if (!translations[lang]) lang = 'ru';
+        currentLang = lang;
+        var dict = translations[lang];
+
+        document.documentElement.lang = lang;
+        document.title = dict.page_title;
+
+        document.querySelectorAll('[data-i18n]').forEach(function(el) {
+          var key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) {
+            el.textContent = dict[key];
+          }
+        });
+
+        document.querySelectorAll('[data-i18n-html]').forEach(function(el) {
+          var key = el.getAttribute('data-i18n-html');
+          if (dict[key] !== undefined) {
+            el.innerHTML = dict[key];
+          }
+        });
+
+        var copyAllBtn = document.getElementById('copy-all-intl-btn');
+        if (copyAllBtn) {
+          copyAllBtn.setAttribute('data-copy', dict.intl_copy_all_payload);
+        }
+
+        var toast = document.getElementById('copy-toast');
+        if (toast) {
+          toast.textContent = dict.btn_copied;
+        }
+
+        var toTopBtn = document.getElementById('to-top');
+        if (toTopBtn) {
+          toTopBtn.setAttribute('aria-label', dict.aria_to_top);
+        }
+
+        var btnRu = document.getElementById('lang-ru');
+        var btnEn = document.getElementById('lang-en');
+        var activeClasses = ['bg-gradient-to-r', 'from-purple-600', 'to-fuchsia-500', 'text-white', 'shadow-[0_0_14px_rgba(217,70,239,0.65)]'];
+        var inactiveClasses = ['text-slate-400', 'hover:text-white'];
+
+        if (lang === 'ru') {
+          btnRu.classList.add.apply(btnRu.classList, activeClasses);
+          btnRu.classList.remove.apply(btnRu.classList, inactiveClasses);
+          btnEn.classList.remove.apply(btnEn.classList, activeClasses);
+          btnEn.classList.add.apply(btnEn.classList, inactiveClasses);
+        } else {
+          btnEn.classList.add.apply(btnEn.classList, activeClasses);
+          btnEn.classList.remove.apply(btnEn.classList, inactiveClasses);
+          btnRu.classList.remove.apply(btnRu.classList, activeClasses);
+          btnRu.classList.add.apply(btnRu.classList, inactiveClasses);
+        }
+
+        try {
+          localStorage.setItem('ignatovahub_lang', lang);
+        } catch (e) {}
+      }
+
+      document.querySelectorAll('[data-set-lang]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          setLanguage(btn.getAttribute('data-set-lang'));
+        });
+      });
+
+      document.querySelectorAll('[data-copy]').forEach(function(b) {
+        b.addEventListener('click', function() {
+          var t = b.getAttribute('data-copy');
+          var dict = translations[currentLang] || translations.ru;
+          var done = function() {
+            var n = document.getElementById('copy-toast');
+            n.textContent = dict.btn_copied;
+            n.classList.add('show');
+            setTimeout(function() { n.classList.remove('show'); }, 1500);
+
+            if (b.id === 'card-copy-btn') {
+              b.textContent = dict.btn_copied;
+              setTimeout(function() {
+                b.textContent = (translations[currentLang] || translations.ru).btn_copy;
+              }, 1500);
+            }
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(t).then(done);
+          } else {
+            var x = document.createElement('textarea');
+            x.value = t;
+            document.body.appendChild(x);
+            x.select();
+            try { document.execCommand('copy'); done(); } catch (e) {}
+            document.body.removeChild(x);
+          }
+        });
+      });
+
+      var savedLang = 'ru';
+      try {
+        savedLang = localStorage.getItem('ignatovahub_lang') || 'ru';
+      } catch (e) {}
+      setLanguage(savedLang);
+    })();
+  </script>
+
+  <!-- Всплывающее уведомление о копировании -->
+  <div class="copy-toast" id="copy-toast">Скопировано</div>
+
+  <!-- Кнопка «Наверх» -->
+  <button class="to-top" id="to-top" type="button" aria-label="Наверх">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+  </button>
+
+  <script>
+    (function() {
+      var b = document.getElementById('to-top');
+      function t() {
+        b.classList.toggle('show', (window.pageYOffset || document.documentElement.scrollTop) > 200);
+      }
+      window.addEventListener('scroll', t, { passive: true });
+      t();
+      b.addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+  </script>
+</body>
+</html>
